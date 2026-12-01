@@ -441,7 +441,8 @@ HB.MODERN = {
                          MAXDICONS = 3, MAXBICONS = 5, DEBUFFDOUBLE = "false", BUFFDOUBLE = "false" },
   -- durée restante sur les icônes : HealBot ne l'écrit que sous un seuil (9 s par défaut, DBDURTHRH/BUFFDURTHRH, y compris
   -- sur les icônes natives de Forever, HealBot_CombatAuras.lua) : seuil d'une heure, donc toujours affichée
-  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 10, BUFFHEIGHT = 10 },
+  -- taille 8 : « 59m » tient dans l'icône (en 10, le texte, ancré en bas à droite, débordait sur l'icône voisine)
+  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 8, BUFFHEIGHT = 8 },
   ["BarSort~f~1"] = { RAIDORDER = 3, SUBORDER = 5, SUBPF = "true" },
   ["BarVisibility~f~1"] = { ALERTIC = 0.9, ALERTOC = 0.8 },
 }
@@ -466,7 +467,7 @@ HB.MODERN_RAID = {
   -- barres étroites : 2 débuffs à gauche, 3 buffs à droite, un peu plus petits
   ["IconSets^1~f~1"] = { DEBUFFANCHOR = 1, BUFFANCHOR = 2, DEBUFFONBAR = 1, BUFFONBAR = 1, DSCALE = 0.6, BSCALE = 0.55,
                          MAXDICONS = 2, MAXBICONS = 3, DEBUFFDOUBLE = "false", BUFFDOUBLE = "false" },
-  ["IconSetsText^1~f~1"] = HB.MODERN["IconSetsText^1~f~1"],
+  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 7, BUFFHEIGHT = 7 },
   ["BarVisibility~f~1"] = HB.MODERN["BarVisibility~f~1"],
 }
 local MODERN_SKINS = {
@@ -486,7 +487,8 @@ HB.STYLES = {
   C = { group = { ["HealBar~f~1"] = { WIDTH = 190, HEIGHT = 26, CMARGIN = 2, RMARGIN = 1 },
                   ["HealBar~f~7"] = { WIDTH = 160, HEIGHT = 14, RMARGIN = 1 },
                   ["BarText~f~1"] = { HEIGHT = 10, HHEIGHT = 10, OFFSET2 = 18 },
-                  ["IconSets^1~f~1"] = { DSCALE = 0.5, BSCALE = 0.45 } },
+                  ["IconSets^1~f~1"] = { DSCALE = 0.5, BSCALE = 0.45 },
+                  ["IconSetsText^1~f~1"] = { DBHEIGHT = 7, BUFFHEIGHT = 7 } },
         raid = { ["HealBar~f~1"] = { WIDTH = 90, HEIGHT = 26 }, ["BarText~f~1"] = { HEIGHT = 9, HHEIGHT = 9, OFFSET2 = 13 },
                  ["IconSets^1~f~1"] = { DSCALE = 0.45, BSCALE = 0.4 } } },
 }
