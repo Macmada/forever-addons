@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v4.2.8 (ForeverCompagnon 4.2.8) : HealBot, durées lisibles
+- Durées des buffs et débuffs en plus petit : « 59m » tient dans son icône, plus de chevauchement entre icônes voisines. Appliqué par `/fp healbot a` (ou b, c).
+- HealBot 26.12.01 corrige le bug de la 26.11.28 (buffs et débuffs absents en combat) : tu peux la reprendre.
+
 ## v4.2.7 (ForeverCompagnon 4.2.7) : HealBot, buffs et débuffs sur une monture
 - Buffs et débuffs gardés quand tu es sur une monture (HealBot coupe leur surveillance en selle par défaut). Appliqué par `/fp healbot a` ou `/fp healbot debuffs`.
 - À savoir : HealBot 26.11.28 (sorti le 28/11) n'affiche plus aucun buff ni débuff en combat sur Forever (bug corrigé chez eux, pas encore publié) ; ça reviendra avec sa prochaine version.
