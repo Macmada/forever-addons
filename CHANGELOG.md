@@ -1,5 +1,8 @@
 # Journal des versions
 
+## v4.2.9 (ForeverCompagnon 4.2.9) : HealBot, icônes plus grandes
+- Icônes des buffs et débuffs plus grandes (90 % de la hauteur de la barre en groupe) et durées remises en taille 10 : lisibles, sans chevauchement, hors combat comme en combat. Appliqué par `/fp healbot a` (ou b, c).
+
 ## v4.2.8 (ForeverCompagnon 4.2.8) : HealBot, durées lisibles
 - Durées des buffs et débuffs en plus petit : « 59m » tient dans son icône, plus de chevauchement entre icônes voisines. Appliqué par `/fp healbot a` (ou b, c).
 - HealBot 26.12.01 corrige le bug de la 26.11.28 (buffs et débuffs absents en combat) : tu peux la reprendre.
