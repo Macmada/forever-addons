@@ -437,12 +437,13 @@ HB.MODERN = {
   ["Icons~f~1"] = { SHOWCLASS = "true", SHOWROLE = "true", CLASSEN = "true", CLASSONBAR = 1, CLASSANCHOR = 1, CLASSVOFFSET = 0,
                     CLASSHOFFSET = 2, CLASSSCALE = 0.5 },
   -- débuffs à gauche (1), buffs à droite (2), À L'EXTÉRIEUR de la barre (ONBAR 2, relevé du 28/11/2026), une rangée, durées
-  ["IconSets^1~f~1"] = { DEBUFFANCHOR = 1, BUFFANCHOR = 2, DEBUFFONBAR = 2, BUFFONBAR = 2, DSCALE = 0.75, BSCALE = 0.7,
+  ["IconSets^1~f~1"] = { DEBUFFANCHOR = 1, BUFFANCHOR = 2, DEBUFFONBAR = 2, BUFFONBAR = 2, DSCALE = 0.9, BSCALE = 0.9,
                          MAXDICONS = 3, MAXBICONS = 5, DEBUFFDOUBLE = "false", BUFFDOUBLE = "false" },
   -- durée restante sur les icônes : HealBot ne l'écrit que sous un seuil (9 s par défaut, DBDURTHRH/BUFFDURTHRH, y compris
   -- sur les icônes natives de Forever, HealBot_CombatAuras.lua) : seuil d'une heure, donc toujours affichée
-  -- taille 8 : « 59m » tient dans l'icône (en 10, le texte, ancré en bas à droite, débordait sur l'icône voisine)
-  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 8, BUFFHEIGHT = 8 },
+  -- icônes à 90 % de la barre et texte en 10 : « 51 m » (format du jeu en combat) tient dans l'icône (relevés du 01/12/2026 :
+  -- icônes à 70 % et texte 10, chevauchement ; texte 8, illisible)
+  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 10, BUFFHEIGHT = 10 },
   ["BarSort~f~1"] = { RAIDORDER = 3, SUBORDER = 5, SUBPF = "true" },
   ["BarVisibility~f~1"] = { ALERTIC = 0.9, ALERTOC = 0.8 },
 }
@@ -465,9 +466,9 @@ HB.MODERN_RAID = {
   ["Icons~f~1"] = { SHOWCLASS = "true", SHOWROLE = "true", CLASSEN = "true", CLASSONBAR = 1, CLASSANCHOR = 1, CLASSVOFFSET = 0,
                     CLASSHOFFSET = 1, CLASSSCALE = 0.4 },
   -- barres étroites : 2 débuffs à gauche, 3 buffs à droite, un peu plus petits
-  ["IconSets^1~f~1"] = { DEBUFFANCHOR = 1, BUFFANCHOR = 2, DEBUFFONBAR = 1, BUFFONBAR = 1, DSCALE = 0.6, BSCALE = 0.55,
+  ["IconSets^1~f~1"] = { DEBUFFANCHOR = 1, BUFFANCHOR = 2, DEBUFFONBAR = 1, BUFFONBAR = 1, DSCALE = 0.75, BSCALE = 0.7,
                          MAXDICONS = 2, MAXBICONS = 3, DEBUFFDOUBLE = "false", BUFFDOUBLE = "false" },
-  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 7, BUFFHEIGHT = 7 },
+  ["IconSetsText^1~f~1"] = { DBSDUR = "true", BUFFSDUR = "true", DBDURTHRH = 3600, BUFFDURTHRH = 3600, DBHEIGHT = 9, BUFFHEIGHT = 9 },
   ["BarVisibility~f~1"] = HB.MODERN["BarVisibility~f~1"],
 }
 local MODERN_SKINS = {
@@ -482,15 +483,17 @@ HB.STYLES = {
   A = { group = {}, raid = {} },
   B = { group = { ["HealBar~f~1"] = { WIDTH = 120, HEIGHT = 42, NUMCOLS = 5, CMARGIN = 4, RMARGIN = 4 },
                   ["HealBar~f~7"] = { WIDTH = 120, HEIGHT = 14, NUMCOLS = 5, CMARGIN = 4, RMARGIN = 2 },
-                  ["IconSets^1~f~1"] = { MAXDICONS = 2, MAXBICONS = 3, DSCALE = 0.6, BSCALE = 0.55, DEBUFFONBAR = 1, BUFFONBAR = 1 } },
+                  ["IconSets^1~f~1"] = { MAXDICONS = 2, MAXBICONS = 3, DSCALE = 0.75, BSCALE = 0.7, DEBUFFONBAR = 1, BUFFONBAR = 1 },
+                  ["IconSetsText^1~f~1"] = { DBHEIGHT = 9, BUFFHEIGHT = 9 } },
         raid = { ["HealBar~f~1"] = { WIDTH = 100, HEIGHT = 36 } } },
   C = { group = { ["HealBar~f~1"] = { WIDTH = 190, HEIGHT = 26, CMARGIN = 2, RMARGIN = 1 },
                   ["HealBar~f~7"] = { WIDTH = 160, HEIGHT = 14, RMARGIN = 1 },
                   ["BarText~f~1"] = { HEIGHT = 10, HHEIGHT = 10, OFFSET2 = 18 },
-                  ["IconSets^1~f~1"] = { DSCALE = 0.5, BSCALE = 0.45 },
-                  ["IconSetsText^1~f~1"] = { DBHEIGHT = 7, BUFFHEIGHT = 7 } },
+                  ["IconSets^1~f~1"] = { DSCALE = 0.85, BSCALE = 0.8 },
+                  ["IconSetsText^1~f~1"] = { DBHEIGHT = 8, BUFFHEIGHT = 8 } },
         raid = { ["HealBar~f~1"] = { WIDTH = 90, HEIGHT = 26 }, ["BarText~f~1"] = { HEIGHT = 9, HHEIGHT = 9, OFFSET2 = 13 },
-                 ["IconSets^1~f~1"] = { DSCALE = 0.45, BSCALE = 0.4 } } },
+                 ["IconSets^1~f~1"] = { DSCALE = 0.75, BSCALE = 0.7 },
+                 ["IconSetsText^1~f~1"] = { DBHEIGHT = 8, BUFFHEIGHT = 8 } } },
 }
 local function Merge(base, extra)
   local out = {}
