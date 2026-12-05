@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v4.2.10 (ForeverCompagnon 4.2.10) : sources du 05/12
+- Bases mises à jour : All The Things (14 393 objets) et wowsims (5 029 objets).
+- Liste BiS du prêtre Sacré (kami-labs) : poignets, jambes et pieds de l'ensemble T0.5 (Virtuous, par quête), taille Sagesse des Grumegueules (couture). Listes du paladin inchangées.
+
 ## v4.2.9 (ForeverCompagnon 4.2.9) : HealBot, icônes plus grandes
 - Icônes des buffs et débuffs plus grandes (90 % de la hauteur de la barre en groupe) et durées remises en taille 10 : lisibles, sans chevauchement, hors combat comme en combat. Appliqué par `/fp healbot a` (ou b, c).
 
