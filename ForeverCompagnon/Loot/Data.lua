@@ -12,14 +12,14 @@ local Z = {   -- donjons et sources (noms français / anglais)
   brs = { "Pic Blackrock", "Blackrock Spire" }, dm = { "Hache-tripes", "Dire Maul" }, maraudon = { "Maraudon", "Maraudon" },
   strangle = { "Vallée de Strangleronce (marchand Pix Xizzix)", "Stranglethorn Vale (vendor Pix Xizzix)" },
   craft = { "Artisanat", "Crafted" }, brd = { "Profondeurs de Blackrock", "Blackrock Depths" },
-  world = { "Butin du monde", "World drop" }, theramore = { "Réputation", "Reputation" },
+  world = { "Butin du monde", "World drop" }, theramore = { "Réputation", "Reputation" }, quest = { "Quête", "Quest" },
 }
 D.zones = Z
 
 -- Prêtre soigneur Sacré, niveau 60 avant les raids, WoW Forever.
--- Source : liste BiS de kami-labs.fr calculée le 20/11/2026 avec le simulateur wowsims/forever (sources du 15/11/2026),
--- numéros relevés dans son lien « Ouvrir dans l'outil » :
--- #1.pretre-sacre.60-preraid.16693-1443~1249058-16695-18510-16690~20028-16697~1248661-271945~25079-16696-16694-15802~20024-
+-- Source : liste BiS de kami-labs.fr (simulateur wowsims/forever), relevée le 05/12/2026 (la précédente, du 20/11, avait
+-- 16697, 16696, 16694, 15802 aux poignets, taille, jambes et pieds), numéros de son lien « Ouvrir dans l'outil » :
+-- #1.pretre-sacre.60-preraid.16693-1443~1249058-16695-18510-16690~20028-226949~1248661-271945~25079-19047-226946-226952~20024-
 -- 18395-22334-18469-272439-812~1248636-0-22254 (tête, cou, épaules, dos, torse, poignets, mains, taille, jambes, pieds,
 -- doigts, bijoux, main droite, main gauche, distance ; « ~ » = enchantement). Pas de main gauche : bâton à deux mains.
 -- new = objet nouveau de Forever ; ench = enchantement conseillé (libellé de kami-labs) ; faction = réservé à un camp.
@@ -30,11 +30,11 @@ D.reference = {
     { slot = 3, id = 16695, zone = "brs", boss = "Solakar Voluteflamme" },
     { slot = 15, id = 18510, zone = "craft", boss = "Travail du cuir 300" },
     { slot = 5, id = 16690, zone = "brs", boss = "Général Drakkisath", ench = "Intelligence majeure" },
-    { slot = 9, id = 16697, zone = "strat", boss = "monstres du donjon", ench = "Intelligence excellente" },
+    { slot = 9, id = 226949, zone = "quest", boss = "ensemble T0.5 : quête de Deliana (Forgefer) ou Mokvar (Orgrimmar)", ench = "Intelligence excellente", new = true },
     { slot = 10, id = 271945, zone = "theramore", boss = "Troupe d'intervention de Theramore, exalté", ench = "Pouvoir de guérison", new = true, faction = "Alliance" },
-    { slot = 6, id = 16696, zone = "brs", boss = "Intendant Zigris" },
-    { slot = 7, id = 16694, zone = "strat", boss = "Baron Rivendare" },
-    { slot = 8, id = 15802, zone = "craft", boss = "Couture 270", ench = "Esprit" },
+    { slot = 6, id = 19047, zone = "craft", boss = "Couture 290 (patron des Grumegueules)" },
+    { slot = 7, id = 226946, zone = "quest", boss = "ensemble T0.5 : quête d'Anthion Harmon (Maleterres de l'Est)", new = true },
+    { slot = 8, id = 226952, zone = "quest", boss = "ensemble T0.5 : quête d'Anthion Harmon (Maleterres de l'Est)", ench = "Esprit", new = true },
     { slot = 11, id = 18395, zone = "dm", boss = "Prince Tortheldrin" },
     { slot = 11, id = 22334, zone = "strat", boss = "Balnazzar" },
     { slot = 13, id = 18469, zone = "dm", boss = "quête « Sainte Bolognaise : Ce que la lumière ne vous dit pas »" },
@@ -43,8 +43,8 @@ D.reference = {
     { slot = 18, id = 22254, zone = "brd", boss = "monstres du donjon" },
   },
 }
-D.referenceLabel = { "Prêtre Sacré, niveau 60 avant les raids — kami-labs.fr, calculée avec wowsims le 20/11/2026",
-                     "Holy priest, level 60 pre-raid — kami-labs.fr, computed with wowsims on 2026-11-20" }
+D.referenceLabel = { "Prêtre Sacré, niveau 60 avant les raids — kami-labs.fr (wowsims), relevée le 05/12/2026",
+                     "Holy priest, level 60 pre-raid — kami-labs.fr (wowsims), checked on 2026-12-05" }
 
 -- Paladin, niveau 60 avant les raids, WoW Forever : listes de kami-labs.fr calculées le 20/11/2026 avec wowsims/forever
 -- (sources du 15/11/2026), une par spé ; numéros relevés dans le lien « Ouvrir dans l'outil » (même ordre que le prêtre ;
