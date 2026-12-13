@@ -12,6 +12,8 @@ local T = FR and {
   nowHelp = "Meilleure pièce que tu peux obtenir d'ici le niveau %d, par emplacement. Clic droit : y aller.",
   dungeon = "Donjon", raid = "Raid", ready = "%d / %d prêt", go = "Y aller", guide = "Guide-moi",
   prepAuto = "Coché tout seul quand le jeu le voit (sacs, sorts, réparation).", prepIn = "Dans l'instance : %s",
+  dgPick = "Donjon : %s", dgNone = "aucun", dgNoneD = "seulement la préparation générale", dgLvl = "niveaux %d à %d",
+  dgRaid = "raid", dgTip = "Choisis le donjon à préparer : ses clés, accès et protections s'ajoutent en tête de la liste. Dans une instance, c'est celle où tu es.",
   hps = "soins par seconde", oom = "à plein régime, sans boire", never = "jamais à sec", mana = "mana · régén. %s / s",
   spells = "Tes soins", spellsHint = "efficacité = points soignés par point de mana",
   helps = "Ce qui t'aide le plus", helpLine = "%s : %s soignés de plus avant d'être à sec",
@@ -27,6 +29,8 @@ local T = FR and {
   nowHelp = "Best piece you can get up to level %d, per slot. Right-click: go there.",
   dungeon = "Dungeon", raid = "Raid", ready = "%d / %d ready", go = "Go", guide = "Guide me",
   prepAuto = "Ticked automatically when the game sees it (bags, spells, repairs).", prepIn = "In the instance: %s",
+  dgPick = "Dungeon: %s", dgNone = "none", dgNoneD = "general preparation only", dgLvl = "levels %d to %d",
+  dgRaid = "raid", dgTip = "Pick the dungeon to prepare: its keys, access items and protections are added at the top of the list. Inside an instance, it's the one you're in.",
   hps = "healing per second", oom = "at full pace, without drinking", never = "never out of mana", mana = "mana · regen %s / s",
   spells = "Your heals", spellsHint = "efficiency = healing per mana point",
   helps = "What helps you most", helpLine = "%s: %s more healing before running dry",
@@ -367,6 +371,53 @@ root.Pages.loot = {
 }
 
 ----------------------------------------------------------------------
+-- Petite liste de choix (même style que le menu des outils) : items = { {titre, description, fonction}, … }
+----------------------------------------------------------------------
+local picker
+local function Pick(anchor, items)
+  if not picker then
+    picker = CreateFrame("Frame", "ForeverCompagnonPicker", UIParent)
+    picker:SetFrameStrata("DIALOG")
+    picker:SetWidth(280)
+    picker.bg = picker:CreateTexture(nil, "BACKGROUND")
+    picker.bg:SetAllPoints()
+    picker.bg:SetColorTexture(0.114, 0.125, 0.161, 0.98)
+    K.Border(picker, 0.23, 0.25, 0.29, 1)
+    picker:EnableMouse(true)
+    picker.rows = {}
+  end
+  for i, it in ipairs(items) do
+    local r = picker.rows[i]
+    if not r then
+      r = CreateFrame("Button", nil, picker)
+      r:SetHeight(30)
+      r:SetPoint("TOPLEFT", 6, -6 - (i - 1) * 30)
+      r:SetPoint("RIGHT", -6, 0)
+      r.hover = r:CreateTexture(nil, "BACKGROUND")        -- derrière le texte (voir le menu des outils)
+      r.hover:SetAllPoints()
+      r.hover:SetColorTexture(0.165, 0.184, 0.227, 1)
+      r.hover:Hide()
+      r:SetScript("OnEnter", function(self) self.hover:Show() end)
+      r:SetScript("OnLeave", function(self) self.hover:Hide() end)
+      r.title = U.Text(r, 12, C.text, "GameFontHighlight")
+      r.title:SetPoint("LEFT", 8, 0)
+      r.desc = U.Text(r, 10, C.muted, "GameFontHighlightSmall")
+      r.desc:SetPoint("RIGHT", -8, 0)
+      picker.rows[i] = r
+    end
+    r.title:SetText(it[1])
+    r.desc:SetText(it[2] or "")
+    r:SetScript("OnClick", function() picker:Hide(); it[3]() end)
+    r:Show()
+  end
+  for i = #items + 1, #picker.rows do picker.rows[i]:Hide() end
+  picker:SetHeight(12 + #items * 30)
+  picker:ClearAllPoints()
+  picker:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -4)
+  picker:Show()
+end
+
+----------------------------------------------------------------------
 -- Donjon : la fiche de préparation en liste à cocher
 ----------------------------------------------------------------------
 local lastPrep
@@ -399,6 +450,25 @@ root.Pages.prep = {
       root.RefreshNow()
     end)
     f.seg:SetPoint("TOPLEFT", f.card, "BOTTOMLEFT", 0, -10)
+    -- choix du donjon à préparer (demande du 13/12/2026)
+    f.dg = Button(f, function(self)
+      local prep = root.mods.ForeverPrep
+      if not (prep and prep.SetDungeon) then return end
+      if picker and picker:IsShown() then picker:Hide(); return end
+      local items = { { T.dgNone, T.dgNoneD, function() prep.SetDungeon(nil); root.RefreshNow() end } }
+      for _, d in ipairs(prep.Data.dungeons or {}) do
+        items[#items + 1] = { prep.DungeonName(d), d.raid and T.dgRaid or string.format(T.dgLvl, d.lvl[1], d.lvl[2]),
+                              function() prep.SetDungeon(d.key); root.RefreshNow() end }
+      end
+      Pick(self, items)
+    end)
+    f.dg:SetPoint("LEFT", f.seg, "RIGHT", 8, 0)
+    f.dg:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+      GameTooltip:SetText(T.dgTip, 1, 1, 1, 1, true)
+      GameTooltip:Show()
+    end)
+    f.dg:SetScript("OnLeave", function() GameTooltip:Hide() end)
     f.guide = Button(f, function()
       local prep = root.mods.ForeverPrep
       if prep and prep.GuideToVendor then prep.GuideToVendor() end
@@ -418,12 +488,15 @@ root.Pages.prep = {
     local PL = prep.L
     f.seg:Select(ctx == "raid" and 2 or 1)
     f.seg:SetShown(not inInstance)
+    f.dg:SetShown(not inInstance)
+    local chosen = prep.SelectedDungeon and prep.SelectedDungeon()
+    f.dg:SetLabel(string.format(T.dgPick, chosen and prep.DungeonName(chosen) or T.dgNone))
     f.title:SetText(inInstance and string.format(T.prepIn, GetRealZoneText() or "") or (ctx == "raid" and T.raid or T.dungeon))
     f.sub:SetText(T.prepAuto)
     local lines, total, ok = {}, 0, 0
     for _, s in ipairs(res.sections or {}) do
       if s.rows and #s.rows > 0 then
-        lines[#lines + 1] = { kind = "head", title = PL["sec_" .. s.key] or s.key }
+        lines[#lines + 1] = { kind = "head", title = s.title or PL["sec_" .. s.key] or s.key }
         for _, r in ipairs(s.rows) do
           local title, detail = tostring(r.text or ""):match("^(.-)%s+—%s+(.+)$")
           if r.status == "info" then

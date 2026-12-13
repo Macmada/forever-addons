@@ -161,6 +161,61 @@ D.buffs = {
   WARRIOR = {},
 }
 
+----------------------------------------------------------------------
+-- Préparation propre à un donjon (demande du 13/12/2026 : « BRD, potion contre le feu ») : clés, accès, protections.
+-- map = n° d'instance du jeu (8e retour de GetInstanceInfo) ; lvl = tranche conseillée ; raid = contenu de raid.
+-- items : ids = { {n°, niveau}, … } (meilleur rang utilisable, comme les consommables) ; need = quantité ;
+-- must = obligatoire par défaut (sinon conseillé) ; ah = à l'hôtel des ventes / chez un alchimiste ; key = clé ou accès
+-- (un seul membre du groupe en a besoin) ; why = { fr, en }. Objets vérifiés dans la base Forever (All The Things) ;
+-- un objet absent du client est ignoré tout seul (ns.Item).
+----------------------------------------------------------------------
+local FIRE = { { 6049, 23 }, { 13457, 48 } }     -- Potion de protection contre le feu, puis supérieure
+D.dungeons = {
+  { key = "gnomer", map = 90, lvl = { 24, 34 }, name = { "Gnomeregan", "Gnomeregan" }, items = {
+    { ids = { { 6893 } }, need = 1, key = true,
+      why = { "raccourci par la porte de l'atelier (fin du donjon)", "shortcut through the workshop door (end of the dungeon)" } } } },
+  { key = "sm", map = 189, lvl = { 28, 45 }, name = { "Monastère Écarlate", "Scarlet Monastery" }, items = {
+    { ids = { { 7146 } }, need = 1, key = true,
+      why = { "ouvre l'Armurerie et la Cathédrale", "opens the Armory and the Cathedral" } } } },
+  { key = "zf", map = 209, lvl = { 42, 50 }, name = { "Zul'Farrak", "Zul'Farrak" }, items = {
+    { ids = { { 9240 } }, need = 1, key = true,
+      why = { "invoque Gahz'rilla (gong du bassin)", "summons Gahz'rilla (pool gong)" } } } },
+  { key = "mara", map = 349, lvl = { 40, 52 }, name = { "Maraudon", "Maraudon" }, items = {
+    { ids = { { 17191 } }, need = 1, key = true,
+      why = { "portail direct vers la cascade de la princesse", "portal straight to the princess's waterfall" } } } },
+  { key = "st", map = 109, lvl = { 45, 55 }, name = { "Temple englouti", "Sunken Temple" }, items = {
+    { ids = { { 3386, 14 } }, need = 2, ah = true,
+      why = { "poisons des trolls Atal'ai et des dragons verts", "poisons from the Atal'ai trolls and green dragons" } } } },
+  { key = "brd", map = 230, lvl = { 52, 60 }, name = { "Profondeurs de Blackrock", "Blackrock Depths" }, items = {
+    { ids = FIRE, need = 3, ah = true,
+      why = { "feu : Seigneur Incendius, Ambassadeur Flamelash, Golem Lord Argelmach", "fire: Lord Incendius, Ambassador Flamelash, Golem Lord Argelmach" } },
+    { ids = { { 11000 } }, need = 1, key = true,
+      why = { "Clé Ombreforge : portes de la cité de Forgeombre (raccourcis)", "Shadowforge Key: Shadowforge City doors (shortcuts)" } } } },
+  { key = "brs", map = 229, lvl = { 55, 60 }, name = { "Pic Blackrock", "Blackrock Spire" }, items = {
+    { ids = { { 12344 } }, need = 1, key = true,
+      why = { "Sceau d'ascension : obligatoire pour la partie haute (UBRS)", "Seal of Ascension: required for the upper spire (UBRS)" } },
+    { ids = FIRE, need = 3, ah = true,
+      why = { "feu : Pyrogarde Prophète-ardent, Général Drakkisath", "fire: Pyroguard Emberseer, General Drakkisath" } } } },
+  { key = "dm", map = 429, lvl = { 55, 60 }, name = { "Hache-tripes", "Dire Maul" }, items = {
+    { ids = { { 18249 } }, need = 1, key = true,
+      why = { "Clé en croissant : ailes Ouest et Nord, Cabinet des Shen'dralar (Pusillin, aile Est)", "Crescent Key: West and North wings, Shen'dralar study (Pusillin, East wing)" } } } },
+  { key = "scholo", map = 289, lvl = { 58, 60 }, name = { "Scholomance", "Scholomance" }, items = {
+    { ids = { { 13704 } }, need = 1, key = true, must = true,
+      why = { "Clé squelette : obligatoire pour entrer", "Skeleton Key: required to enter" } } } },
+  { key = "strat", map = 329, lvl = { 58, 60 }, name = { "Stratholme", "Stratholme" }, items = {
+    { ids = { { 12382 } }, need = 1, key = true,
+      why = { "Clé de la ville : entrée de service, côté mort-vivant", "Key to the City: service entrance, undead side" } } } },
+  { key = "ony", map = 249, lvl = { 60, 60 }, raid = true, name = { "Repaire d'Onyxia", "Onyxia's Lair" }, items = {
+    { ids = { { 16309 } }, need = 1, key = true, must = true,
+      why = { "Amulette Feu-de-drake : obligatoire pour entrer", "Drakefire Amulet: required to enter" } },
+    { ids = FIRE, need = 3, ah = true, must = true,
+      why = { "souffle et éruptions de feu", "fire breath and eruptions" } } } },
+  { key = "mc", map = 409, lvl = { 60, 60 }, raid = true, name = { "Cœur du Magma", "Molten Core" }, items = {
+    { ids = FIRE, need = 5, ah = true, must = true, why = { "feu partout, Ragnaros", "fire everywhere, Ragnaros" } },
+    { ids = { { 17333 } }, need = 1, key = true,
+      why = { "Quintessence aquatique : éteindre les runes (Chambellan Executus)", "Aqual Quintessence: douse the runes (Majordomo Executus)" } } } },
+}
+
 -- Classes à mana
 D.manaClass = { PRIEST = true, MAGE = true, WARLOCK = true, DRUID = true, PALADIN = true, HUNTER = true, SHAMAN = true }
 

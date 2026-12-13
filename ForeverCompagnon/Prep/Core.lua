@@ -237,6 +237,7 @@ function ns.IsMandatory(r, section)
   local key = r.key
   local m = db and db.mandatory and key and db.mandatory[key]
   if m ~= nil then return m end
+  if r.mustDefault ~= nil then return r.mustDefault end            -- préparation de donjon : « must » de la base
   if r.need then return not r.optional and (not r.noBuy or r.ah) and true or false end   -- compte : s'achète -> obligatoire
   return r.status == "bad"
 end
@@ -270,6 +271,30 @@ local function CountRow(label, best, have, need, optional, noBuy, vendor, ah)
 end
 
 ----------------------------------------------------------------------
+-- Donjon à préparer : celui où tu es, sinon celui choisi dans l'onglet (db.dungeon), sinon aucun
+----------------------------------------------------------------------
+function ns.DungeonByKey(key)
+  for _, d in ipairs(D.dungeons or {}) do if d.key == key then return d end end
+end
+function ns.DungeonName(d) return d and (ns.lang == "fr" and d.name[1] or d.name[2]) end
+-- (entrée de la base, « here » si c'est l'instance où tu te trouves)
+function ns.SelectedDungeon()
+  local inInstance = IsInInstance()
+  if inInstance and GetInstanceInfo then
+    local ok, _, _, _, _, _, _, _, map = pcall(GetInstanceInfo)
+    if ok and map then
+      for _, d in ipairs(D.dungeons or {}) do if d.map == map then return d, "here" end end
+    end
+    return nil, "here"
+  end
+  local d = db and db.dungeon and ns.DungeonByKey(db.dungeon)
+  return d, d and "chosen" or nil
+end
+function ns.SetDungeon(key)
+  if db then db.dungeon = key end
+end
+
+----------------------------------------------------------------------
 -- Analyse
 ----------------------------------------------------------------------
 function ns.Analyze(ctx, roleOverride)
@@ -284,6 +309,34 @@ function ns.Analyze(ctx, roleOverride)
     local s = { key = key, rows = {} }
     res.sections[#res.sections + 1] = s
     return s
+  end
+
+  -- 0. Spécial donjon (clés, accès, protections) : en tête, seulement si un donjon est choisi ou si tu es dedans
+  local dg = ns.SelectedDungeon()
+  if dg then
+    local sec = Section("dungeon")
+    sec.title = string.format(L.sec_dungeon, ns.DungeonName(dg))
+    res.dungeon = dg
+    for i, it in ipairs(dg.items) do
+      local best, have, any = Pool(it.ids, nil, level)
+      if any then
+        best = best or ns.Item(it.ids[1][1], it.ids[1][2])
+        local why = ns.lang == "fr" and it.why[1] or it.why[2]
+        local row
+        if it.key then
+          local name = best and best.name or "?"
+          local ok = have >= it.need
+          row = { status = ok and "ok" or (it.must and "bad" or "info"), icon = best and best.icon, itemID = best and best.id,
+                  text = string.format(ok and L.dgKeyOk or L.dgKeyMissing, name, why) }
+        else
+          row = CountRow(best and best.name or "?", best, have, it.need, not it.must, it.noBuy, it.vendor, it.ah)
+          row.text = row.text .. " — " .. why
+        end
+        row.key = "dungeon:" .. dg.key .. ":" .. i
+        row.mustDefault = it.must and true or false
+        sec.rows[#sec.rows + 1] = row
+      end
+    end
   end
 
   -- 1. Consommables

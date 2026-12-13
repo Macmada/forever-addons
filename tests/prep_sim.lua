@@ -467,4 +467,33 @@ check(not Find(blind, "manque à"), "groupe illisible : personne n'est déclaré
 secretAuras, guids = false, true
 _G.C_UnitAuras = nil
 
+-- Préparation propre à un donjon (13/12/2026) : clés, accès, protections
+Item(6049, "Potion de protection contre le feu", 23); Item(13457, "Potion de protection contre le feu supérieure", 48)
+Item(11000, "Clé Ombreforge", 0); Item(13704, "Clé squelette", 0); Item(12344, "Sceau d'ascension", 0)
+Char({ level = 55, class = "PRIEST", talents = { 0, 31, 5 } })
+check(not ns.Analyze("dungeon").dungeon, "aucun donjon choisi : pas de section spéciale")
+ns.SetDungeon("brd")
+local brd = ns.Analyze("dungeon")
+check(brd.sections[1].key == "dungeon" and brd.sections[1].title:find(LANG == "fr" and "Profondeurs" or "Blackrock Depths", 1, true),
+      "donjon choisi : section « Spécial Profondeurs de Blackrock » en tête")
+local fire = Find(brd, "Potion de protection contre le feu supérieure")
+check(fire and fire.status == "info" and not fire.mandatory and fire.text:find("Incendius", 1, true),
+      "BRD : protection contre le feu (meilleur rang au niveau 55), conseillée, avec la raison")
+local key = Find(brd, "Clé Ombreforge")
+check(key and key.status == "info" and not key.mandatory, "BRD : Clé Ombreforge conseillée, pas bloquante")
+P.bags[11000] = 1; P.bags[13457] = 3
+local brd2 = ns.Analyze("dungeon")
+check(Find(brd2, "Clé Ombreforge").status == "ok" and Find(brd2, "Potion de protection contre le feu supérieure").status == "ok",
+      "BRD : clé et potions en sac -> vert")
+Char({ level = 58, class = "PRIEST", talents = { 0, 31, 5 } })
+P.inst = "party"
+_G.GetInstanceInfo = function() return "Scholomance", "party", 1, "", 5, 0, false, 289 end
+local sch = ns.Analyze("dungeon")
+local sk = Find(sch, "Clé squelette")
+check(sch.dungeon and sch.dungeon.key == "scholo" and sk and sk.status == "bad" and sk.mandatory and sch.worst == "bad",
+      "dans Scholomance (détectée par le jeu) : Clé squelette obligatoire, rouge")
+_G.GetInstanceInfo = function() return "Les Mortemines", "party", 1, "", 5, 0, false, 36 end
+check(not ns.Analyze("dungeon").dungeon, "instance sans préparation spéciale : pas de section")
+_G.GetInstanceInfo = nil; P.inst = nil; ns.SetDungeon(nil)
+
 print("\nTOUT OK (" .. LANG .. ")")
