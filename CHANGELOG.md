@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v4.3.0 (ForeverCompagnon 4.3.0) : préparation par donjon
+- Onglet Donjon : bouton « Donjon : … » pour choisir le donjon à préparer (détecté tout seul dans une instance).
+- Section « Spécial <donjon> » en tête de la liste : clés et accès (Clé Ombreforge, Sceau d'ascension, Clé squelette, Clé de la ville, Clé en croissant, Clé écarlate…) et protections (feu pour BRD, le Pic Blackrock, Onyxia et le Cœur du Magma ; poison pour le Temple englouti), avec la raison. Conseillés en information, obligatoires en rouge.
+
 ## v4.2.10 (ForeverCompagnon 4.2.10) : sources du 05/12
 - Bases mises à jour : All The Things (14 393 objets) et wowsims (5 029 objets).
 - Liste BiS du prêtre Sacré (kami-labs) : poignets, jambes et pieds de l'ensemble T0.5 (Virtuous, par quête), taille Sagesse des Grumegueules (couture). Listes du paladin inchangées.
