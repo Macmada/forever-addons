@@ -28,7 +28,7 @@ read_globals = {
   "CreateMacro", "DeleteMacro", "EditMacro", "Enum", "GameTooltip", "GetBuildInfo", "GetCVar",
   "GetCVarInfo", "GetCursorInfo", "GetCursorPosition", "GetFramerate", "GetItemInfo",
   "GetItemInfoInstant", "GetLocale", "GetMacroIndexByName", "GetMacroInfo", "GetNumMacros",
-  "GetRealZoneText", "GetSpellInfo", "HideUIPanel", "InCombatLockdown", "IsAddOnLoaded",
+  "GetRealZoneText", "GetInstanceInfo", "GetSpellInfo", "HideUIPanel", "InCombatLockdown", "IsAddOnLoaded",
   "IsInInstance", "IsResting", "IsShiftKeyDown", "LOCALIZED_CLASS_NAMES_MALE",
   "MAX_ACCOUNT_MACROS", "MAX_CHARACTER_MACROS", "MacroFrame", "Minimap", "NO", "PickupMacro",
   "RestartGx", "SetCVar", "Settings", "SettingsPanel", "StaticPopup_Show", "UIParent",
