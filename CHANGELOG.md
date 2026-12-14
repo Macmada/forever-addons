@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v4.4.0 (ForeverCompagnon 4.4.0) : le mage
+- Onglet Équipement pour le mage : spés Givre (par défaut), Feu et Arcanes ; « À mon niveau » parmi les 2 449 objets qu'un mage peut porter ; « Objectif 60 » avec les listes de kami-labs (relevées le 14/12) et leurs enchantements. Poids estimés (wowsims n'en publie pas pour le mage).
+- Dégâts par école (Arcanes, Feu, Givre) pris en compte.
+- Correction : le prêtre ne se voit plus proposer d'arme à deux mains autre qu'un bâton.
+
 ## v4.3.0 (ForeverCompagnon 4.3.0) : préparation par donjon
 - Onglet Donjon : bouton « Donjon : … » pour choisir le donjon à préparer (détecté tout seul dans une instance).
 - Section « Spécial <donjon> » en tête de la liste : clés et accès (Clé Ombreforge, Sceau d'ascension, Clé squelette, Clé de la ville, Clé en croissant, Clé écarlate…) et protections (feu pour BRD, le Pic Blackrock, Onyxia et le Cœur du Magma ; poison pour le Temple englouti), avec la raison. Conseillés en information, obligatoires en rouge.
