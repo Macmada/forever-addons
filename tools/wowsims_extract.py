@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Base d'objets du prêtre et du paladin pour ForeverCompagnon, tirée du simulateur wowsims/forever (licence MIT).
+"""Base d'objets du prêtre, du paladin et du mage pour ForeverCompagnon, tirée du simulateur wowsims/forever (licence MIT).
 
     python3 tools/wowsims_extract.py                # télécharge assets/database/db.json (dernier commit) et écrit
                                                     # ForeverCompagnon/Loot/Items.lua
@@ -25,16 +25,18 @@ OUT = ROOT / "ForeverCompagnon" / "Loot" / "Items.lua"
 REPO = "https://github.com/wowsims/forever"
 
 # common.proto : énumérations de wowsims. Caractéristiques gardées (n° de wowsims), et 100 = DPS de l'arme
-KEEP = (0, 1, 2, 3, 4, 5, 9, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31)
+KEEP = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31)
 DPS = 100
 SLOT = {1: 1, 2: 2, 3: 3, 4: 15, 5: 5, 6: 9, 7: 10, 8: 6, 9: 7, 10: 8, 11: 11, 12: 13}   # ItemType -> emplacement du jeu
 PROF = {1: "alchemy", 2: "blacksmithing", 3: "enchanting", 4: "engineering", 8: "leatherworking", 11: "tailoring"}
-# classes servies (n° de classe du jeu dans wowsims) : prêtre 5, paladin 2 ; masque dans Items.lua : 1 prêtre, 2 paladin
-CLASSES = {5: 1, 2: 2}
-ARMOR = {5: (0, 1), 2: (0, 1, 2, 3, 4)}                 # tissu ; toutes (le paladin porte aussi tissu et cuir)
-WEAPONS = {5: (2, 4, 8), 2: (1, 4, 6, 9)}               # dague, masse, bâton ; hache, masse, arme d'hast, épée
-OFFHAND = {5: (5,), 2: (5, 7)}                          # objet tenu en main gauche ; bouclier
-RANGED = {5: 5, 2: 7}                                   # baguette ; libram
+# classes servies (n° de classe du jeu dans wowsims) : prêtre 5, paladin 2, mage 8 ; masque dans Items.lua : 1 prêtre,
+# 2 paladin, 4 mage (14/12/2026)
+CLASSES = {5: 1, 2: 2, 8: 4}
+ARMOR = {5: (0, 1), 2: (0, 1, 2, 3, 4), 8: (0, 1)}      # tissu ; toutes (le paladin porte aussi tissu et cuir) ; tissu
+WEAPONS = {5: (2, 4, 8), 2: (1, 4, 6, 9), 8: (2, 8, 9)}  # dague, masse, bâton ; hache, masse, arme d'hast, épée ; dague, bâton, épée
+TWOHAND = {5: (8,), 2: (1, 4, 6, 9), 8: (8,)}           # à deux mains : prêtre et mage, seulement le bâton
+OFFHAND = {5: (5,), 2: (5, 7), 8: (5,)}                 # objet tenu en main gauche ; bouclier
+RANGED = {5: 5, 2: 7, 8: 5}                             # baguette ; libram ; baguette
 
 
 def lua_str(s):
@@ -79,7 +81,7 @@ def classes_of(it, slot, wtype):
         elif slot == 17 and wtype in (5, 7):
             if wtype in OFFHAND[cls]:
                 mask |= bit
-        elif wtype in WEAPONS[cls]:
+        elif wtype in WEAPONS[cls] and (slot != 116 or wtype in TWOHAND[cls]):
             mask |= bit
     return mask
 
@@ -157,7 +159,7 @@ def main():
         "-- Objets portables par un prêtre ou un paladin. Par objet : { emplacement (116 = arme à deux mains, 17 = main gauche),",
         "-- niveau requis, niveau d'objet, qualité, phase, faction (1 Alliance, 2 Horde), { [n° de caractéristique de wowsims] =",
         "-- valeur ; 100 = DPS de l'arme }, nom anglais, provenances, marques (u : unique, e : effet), set, armure (1 tissu,",
-        "-- 2 cuir, 3 mailles, 4 plaques), arme (n° de wowsims ; 105 baguette, 107 libram), classes (1 prêtre, 2 paladin) }",
+        "-- 2 cuir, 3 mailles, 4 plaques), arme (n° de wowsims ; 105 baguette, 107 libram), classes (1 prêtre, 2 paladin, 4 mage) }",
         "-- Provenances : { \"drop\", PNJ, zone, nom } { \"quest\", n°, nom, faction } { \"vendor\", PNJ, zone, nom, faction }",
         "-- { \"craft\", métier } { \"rep\", n° de faction, niveau (8 = exalté), faction } { \"pvp\" }",
         'local _, ns = ...; if ns.Module then _, ns = ns.Module("ForeverLoot") end',

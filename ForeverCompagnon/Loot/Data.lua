@@ -127,7 +127,76 @@ D.reference.PALADIN_shock = {
   { slot = 16, id = 19323, boss = "Garde Foudrepique / Clan Loup-de-givre, exalté", ench = "Puissance de sort renforcée" },
   { slot = 18, id = 272435, boss = "Pix Xizzix" },
 }
+-- Mage, niveau 60 avant les raids, WoW Forever : listes de kami-labs.fr (simulées avec wowsims/forever), relevées le
+-- 14/12/2026 (même ordre que le prêtre ; « ~ » = enchantement, libellé de kami-labs). 237815 : absent des bases (nouveauté).
+-- mage-arcane : #1.mage-arcane.60-preraid.22267-22403~1249057-19050-272411-14152~20028-19595~23802-14146~25079-18405-237815-22231-272406-19325-22268-12930-22383~22749-19315-18338
+D.reference.MAGE_arcane = {
+  { slot = 1, id = 22267 },
+  { slot = 2, id = 22403, ench = "Puissance des sorts" },
+  { slot = 3, id = 19050 },
+  { slot = 15, id = 272411, new = true },
+  { slot = 5, id = 14152, ench = "Intelligence majeure" },
+  { slot = 9, id = 19595, ench = "Pouvoir de guérison" },
+  { slot = 10, id = 14146, ench = "Pouvoir de guérison" },
+  { slot = 6, id = 18405 },
+  { slot = 7, id = 237815, new = true },  -- absent des bases
+  { slot = 8, id = 22231 },
+  { slot = 11, id = 272406, new = true },
+  { slot = 11, id = 19325 },
+  { slot = 13, id = 22268 },
+  { slot = 13, id = 12930 },
+  { slot = 16, id = 22383, ench = "Puissance des sorts" },
+  { slot = 17, id = 19315 },
+  { slot = 18, id = 18338 },
+}
+-- mage-feu : #1.mage-feu.60-preraid.22267-22403~1249057-19050-272411-14152~20028-19595~23802-14146~25078-18405-237815-22231-272406-19325-22268-12930-22383~22749-19311-13938
+D.reference.MAGE_fire = {
+  { slot = 1, id = 22267 },
+  { slot = 2, id = 22403, ench = "Puissance des sorts" },
+  { slot = 3, id = 19050 },
+  { slot = 15, id = 272411, new = true },
+  { slot = 5, id = 14152, ench = "Intelligence majeure" },
+  { slot = 9, id = 19595, ench = "Pouvoir de guérison" },
+  { slot = 10, id = 14146, ench = "Puissance du feu" },
+  { slot = 6, id = 18405 },
+  { slot = 7, id = 237815, new = true },  -- absent des bases
+  { slot = 8, id = 22231 },
+  { slot = 11, id = 272406, new = true },
+  { slot = 11, id = 19325 },
+  { slot = 13, id = 22268 },
+  { slot = 13, id = 12930 },
+  { slot = 16, id = 22383, ench = "Puissance des sorts" },
+  { slot = 17, id = 19311 },
+  { slot = 18, id = 13938 },
+}
+-- mage-givre : #1.mage-givre.60-preraid.22267-22403~1249057-19050-272411-14152~20028-19595~23802-14146~25074-18405-237815-22231-272406-19325-22268-12930-22383~22749-19310-19108
+D.reference.MAGE_frost = {
+  { slot = 1, id = 22267 },
+  { slot = 2, id = 22403, ench = "Puissance des sorts" },
+  { slot = 3, id = 19050 },
+  { slot = 15, id = 272411, new = true },
+  { slot = 5, id = 14152, ench = "Intelligence majeure" },
+  { slot = 9, id = 19595, ench = "Pouvoir de guérison" },
+  { slot = 10, id = 14146, ench = "Puissance du givre" },
+  { slot = 6, id = 18405 },
+  { slot = 7, id = 237815, new = true },  -- absent des bases
+  { slot = 8, id = 22231 },
+  { slot = 11, id = 272406, new = true },
+  { slot = 11, id = 19325 },
+  { slot = 13, id = 22268 },
+  { slot = 13, id = 12930 },
+  { slot = 16, id = 22383, ench = "Puissance des sorts" },
+  { slot = 17, id = 19310 },
+  { slot = 18, id = 19108 },
+}
+
 D.referenceLabels = {
+  MAGE_arcane = { "Mage Arcanes, niveau 60 avant les raids — kami-labs.fr (wowsims), relevée le 14/12/2026",
+               "Arcane mage, level 60 pre-raid — kami-labs.fr (wowsims), checked on 2026-12-14" },
+  MAGE_fire = { "Mage Feu, niveau 60 avant les raids — kami-labs.fr (wowsims), relevée le 14/12/2026",
+               "Fire mage, level 60 pre-raid — kami-labs.fr (wowsims), checked on 2026-12-14" },
+  MAGE_frost = { "Mage Givre, niveau 60 avant les raids — kami-labs.fr (wowsims), relevée le 14/12/2026",
+               "Frost mage, level 60 pre-raid — kami-labs.fr (wowsims), checked on 2026-12-14" },
   PRIEST = D.referenceLabel,
   PALADIN_holy = { "Paladin Sacré, niveau 60 avant les raids — kami-labs.fr, calculée avec wowsims le 20/11/2026",
                    "Holy paladin, level 60 pre-raid — kami-labs.fr, computed with wowsims on 2026-11-20" },

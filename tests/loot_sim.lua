@@ -390,4 +390,31 @@ do
   ns.db.specProfile = nil
   W.class, W.level = "PRIEST", 40
 end
+-- 11. Mage (reroll de l'utilisateur, 14/12/2026) : Givre, Feu, Arcanes
+do
+  local S = ns.Spec
+  W.class, W.level = "MAGE", 40
+  for k in pairs(GEAR) do GEAR[k] = nil end
+  for k in pairs(BAGS) do BAGS[k] = nil end
+  ns.db.specProfile = nil
+  ns.version = ns.version + 1; S.Forget(); ns.ForgetMemo()
+  check(S.Active() and #S.Profiles() == 3 and S.Profile() == "mage_frost", "mage : 3 profils (Givre, Feu, Arcanes), Givre par défaut")
+  check(S.CanWear(791, 60) and S.CanWear(22383, 60) and not S.CanWear(647, 60) and not S.CanWear(12640, 60),
+        "mage : bâton et épée à une main oui, épée à deux mains et plaques non")
+  W.class = "PRIEST"
+  check(not S.CanWear(647, 60) and S.CanWear(791, 60), "prêtre : à deux mains, bâton seulement")
+  W.class = "MAGE"
+  check(S.ItemEP(19108) > 0 and S.ItemEP(19108) > (function() S.SetProfile("mage_fire"); return S.ItemEP(19108) end)(),
+        "Baguette du froid mordant : vaut plus en Givre qu'en Feu (dégâts du Givre)")
+  S.SetProfile("mage_frost")
+  local goal = {}
+  for _, l in ipairs(ns.GoalLines()) do goal[#goal + 1] = l.text or "" end
+  goal = table.concat(goal, "\n")
+  check(goal:find("Spellweaver's Turban", 1, true) and goal:find("Wand of Biting Cold", 1, true),
+        "Objectif 60 Givre : liste de kami-labs (Turban du tisse-sort, Baguette du froid mordant)")
+  S.NextProfile()
+  check(S.Profile() == "mage_fire", "spé suivante : Givre -> Feu")
+  ns.db.specProfile = nil
+  W.class, W.level = "PRIEST", 40
+end
 W.rprint("\nTOUT OK (" .. LANG .. ")")

@@ -1,6 +1,6 @@
 local _, ns = ...; if ns.Module then _, ns = ns.Module("ForeverLoot") end
 
--- Équipement par spé (3.8.0 prêtre soigneur, 3.9.0 paladin toutes spés), refait de zéro à la demande du joueur :
+-- Équipement par spé (3.8.0 prêtre soigneur, 3.9.0 paladin toutes spés, 4.4.0 mage Givre, Feu, Arcanes), refait de zéro à la demande du joueur :
 --   * une mesure par spé : la valeur d'un objet en points, somme de ses caractéristiques pondérées (poids du simulateur
 --     wowsims/forever quand il les publie, sinon estimés, dit dans l'interface) ; l'infobulle détaille ;
 --   * tous les objets de Forever que la classe peut porter (Items.lua, tiré de wowsims), pas seulement ceux déjà vus ;
@@ -21,12 +21,14 @@ S.PHASE = 1                   -- phase de Forever en cours (raids annoncés « l
 -- Caractéristiques (n° de wowsims, proto/common.proto) ; 100 = DPS de l'arme
 local STR, AGI, STA, INT, HEAL, SPD, HOLY, SPI, AP, HIT, CRIT, HASTE = 0, 1, 2, 3, 4, 5, 9, 13, 14, 17, 18, 19
 local ARP, EXP, DEF, BLOCK, BVAL, DODGE, PARRY, ARMOR, BARMOR, MP5, DPS = 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 100
+local ARC, FIRE, FROST = 6, 7, 8              -- dégâts des Arcanes, du Feu, du Givre (mage, 14/12/2026)
 S.STAT_NAME = { [STR] = "statStr", [AGI] = "statAgi", [STA] = "statSta", [INT] = "statInt", [HEAL] = "statHeal",
+                [ARC] = "statArcane", [FIRE] = "statFire", [FROST] = "statFrost",
                 [SPD] = "statSpd", [HOLY] = "statHoly", [SPI] = "statSpi", [AP] = "statAp", [HIT] = "statHit",
                 [CRIT] = "statCrit", [HASTE] = "statHaste", [ARP] = "statArp", [EXP] = "statExp", [DEF] = "statDef",
                 [BLOCK] = "statBlock", [BVAL] = "statBval", [DODGE] = "statDodge", [PARRY] = "statParry",
                 [ARMOR] = "statArmor", [BARMOR] = "statArmor", [MP5] = "statMp5", [DPS] = "statDps" }
-S.STAT_ORDER = { HEAL, SPD, HOLY, STR, AGI, STA, INT, SPI, MP5, AP, HIT, CRIT, HASTE, EXP, ARP, DEF, DODGE, PARRY, BLOCK,
+S.STAT_ORDER = { HEAL, SPD, FIRE, FROST, ARC, HOLY, STR, AGI, STA, INT, SPI, MP5, AP, HIT, CRIT, HASTE, EXP, ARP, DEF, DODGE, PARRY, BLOCK,
                  BVAL, ARMOR, BARMOR, DPS }
 
 -- Profils : classe, rôle (celui de ForeverCompagnon), liste de référence, poids, origine des poids
@@ -54,13 +56,29 @@ S.PROFILES = {
   pal_shock = { class = "PALADIN", role = "melee", ref = "PALADIN_shock", src = "wowsims", twoHand = true,
                 w = { [STR] = 2.5, [AGI] = 3.11, [INT] = 4.53, [SPD] = 5.78, [HOLY] = 4.98, [AP] = 1, [HIT] = 10.25, [CRIT] = 4.66,
                       [HASTE] = 4.06, [ARP] = 0.26, [EXP] = 6.2, [MP5] = 0.01, [DPS] = 13.04, [STA] = 0.05 } },
+  -- Mage (14/12/2026) : wowsims/forever ne publie pas de poids pour le mage (epWeights vide dans ui/specs/mage/dps/spec.ts) :
+  -- estimés pour Forever (classes à cotes de score) : dégâts des sorts et de l'école de la spé, toucher (plafond 17 %),
+  -- critique (Feu > Arcanes > Givre), hâte, intelligence ; la liste kami-labs reste la référence de l'objectif 60.
+  mage_frost = { class = "MAGE", role = "caster", ref = "MAGE_frost", src = "estimate",
+                 w = { [SPD] = 1.0, [FROST] = 1.0, [HIT] = 1.2, [CRIT] = 0.55, [HASTE] = 0.6, [INT] = 0.25, [MP5] = 0.15,
+                       [SPI] = 0.03, [STA] = 0.01 } },
+  mage_fire = { class = "MAGE", role = "caster", ref = "MAGE_fire", src = "estimate",
+                w = { [SPD] = 1.0, [FIRE] = 1.0, [HIT] = 1.2, [CRIT] = 0.9, [HASTE] = 0.6, [INT] = 0.25, [MP5] = 0.15,
+                      [SPI] = 0.03, [STA] = 0.01 } },
+  mage_arcane = { class = "MAGE", role = "caster", ref = "MAGE_arcane", src = "estimate",
+                  w = { [SPD] = 1.0, [ARC] = 1.0, [HIT] = 1.2, [CRIT] = 0.7, [HASTE] = 0.65, [INT] = 0.4, [MP5] = 0.3,
+                        [SPI] = 0.1, [STA] = 0.01 } },
 }
-S.ORDER = { PRIEST = { "holy_raid", "holy_st", "disc_raid", "disc_st" }, PALADIN = { "pal_holy", "pal_prot", "pal_ret", "pal_shock" } }
-local MASK = { PRIEST = 1, PALADIN = 2 }
+S.ORDER = { PRIEST = { "holy_raid", "holy_st", "disc_raid", "disc_st" }, PALADIN = { "pal_holy", "pal_prot", "pal_ret", "pal_shock" },
+            MAGE = { "mage_frost", "mage_fire", "mage_arcane" } }
+local MASK = { PRIEST = 1, PALADIN = 2, MAGE = 4 }
 
 -- Ce que chaque classe peut porter : armures, armes (n° de wowsims), main gauche, distance
 local WEAR = {
-  PRIEST = { armor = { [0] = true, [1] = true }, weapons = { [2] = true, [4] = true, [8] = true }, off = { [5] = true }, ranged = 105 },
+  PRIEST = { armor = { [0] = true, [1] = true }, weapons = { [2] = true, [4] = true, [8] = true }, off = { [5] = true }, ranged = 105,
+             twoHand = { [8] = true } },                                    -- à deux mains : bâton seulement
+  MAGE = { armor = { [0] = true, [1] = true }, weapons = { [2] = true, [8] = true, [9] = true }, off = { [5] = true }, ranged = 105,
+           twoHand = { [8] = true } },
   PALADIN = { armor = { [0] = true, [1] = true, [2] = true, [3] = true, [4] = 40 },      -- plaques à partir du niveau 40
               weapons = { [1] = true, [4] = true, [6] = true, [9] = true }, off = { [5] = true, [7] = true }, ranged = 107 },
 }
@@ -199,6 +217,7 @@ function S.CanWear(id, level)
   local code, armor, wt = it[1], it[12] or 0, it[13] or 0
   if code == 18 then return wt == w.ranged end
   if code == 17 then return w.off[wt] == true end          -- objet tenu en main gauche ou bouclier (pas d'ambidextrie)
+  if code == 116 and w.twoHand then return w.twoHand[wt] == true end
   if code == 16 or code == 116 then return w.weapons[wt] == true end
   local a = w.armor[armor]
   if a == true then return true end
