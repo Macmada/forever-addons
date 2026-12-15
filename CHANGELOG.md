@@ -1,5 +1,8 @@
 # Journal des versions
 
+## v4.4.1 (ForeverCompagnon 4.4.1) : sources du 15/12
+- Bases mises à jour : All The Things (14 838 objets, +445) et wowsims (caractéristiques corrigées). Listes BiS kami-labs inchangées.
+
 ## v4.4.0 (ForeverCompagnon 4.4.0) : le mage
 - Onglet Équipement pour le mage : spés Givre (par défaut), Feu et Arcanes ; « À mon niveau » parmi les 2 449 objets qu'un mage peut porter ; « Objectif 60 » avec les listes de kami-labs (relevées le 14/12) et leurs enchantements. Poids estimés (wowsims n'en publie pas pour le mage).
 - Dégâts par école (Arcanes, Feu, Givre) pris en compte.
